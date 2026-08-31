@@ -126,7 +126,7 @@ export default function About() {
           <Avatar
             size={{ base: "2xl", md: "3xl", xl: "2xl" }}
             maxW="md"
-            src="https://theanuragshukla.github.io/portfolio/static/media/myPhoto.610cd4307b0c9940c491.webp"
+            src="https://raw.githubusercontent.com/theanuragshukla/portfolio/refs/heads/main/src/img/myPhoto.webp"
           />
           <Hide below="xl">
             <NamePlate align="center" />
