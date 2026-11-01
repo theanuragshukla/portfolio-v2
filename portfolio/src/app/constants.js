@@ -38,6 +38,7 @@ import {
 import { GiFirewall } from "react-icons/gi";
 
 export const EXTRAS_BASE_URL = "https://raw.githubusercontent.com/theanuragshukla/extras/main/portfolio-v2";
+export const BLOG_URL = "https://blog.anurags.dev";
 
 export const EXTRAS_URLS = {
   PROJECTS: `${EXTRAS_BASE_URL}/projects.json`,

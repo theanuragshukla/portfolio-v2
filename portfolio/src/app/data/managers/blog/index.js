@@ -18,44 +18,6 @@ const reqModal = async (func) => {
     };
   }
 };
-export const getAllBlogs = (page = 1) => {
-  return reqModal(() =>
-    client.get("/blog", {
-      params: {
-        page,
-      },
-    })
-  );
-};
-
-export const deleteOneBlog = (id) => {
-  return reqModal(() => client.delete(`/blog/${id}`));
-};
-
-export const getOneBlog = (id) => {
-  return reqModal(() => client.get(`/blog/${id}`));
-};
-
-export const searchBlog = (query) => {
-  return reqModal(() =>
-    client.get("/blog/search", {
-      params: {
-        q: query,
-      },
-    })
-  );
-};
-
-export const publishBlog = (body) => {
-  return reqModal(() => client.post("/blog", body));
-};
-
-export const updateBlog = (id, body) => {
-  return reqModal(() => client.put(`/blog/${id}`, body));
-};
-export const getAuthorized = (body) => {
-  return reqModal(() => client.post(`/getToken`, body));
-};
 
 export const postMsg = (body) => {
   return reqModal(() => client.post(`/contact`, body));

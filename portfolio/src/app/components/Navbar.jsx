@@ -14,8 +14,6 @@ import {
 } from "@chakra-ui/react";
 import { HiTerminal } from "react-icons/hi";
 import {
-  AddCircle,
-  ArrowCircleLeft,
   Book,
   Box1,
   CloseCircle,
@@ -23,7 +21,6 @@ import {
   Link1,
   Moon,
   ProfileCircle,
-  SearchNormal,
   Sun1,
 } from "iconsax-react";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
@@ -32,7 +29,7 @@ import { GiBrain } from "react-icons/gi";
 import "../../styles/nav.scss";
 import { useLocation, useNavigate } from "react-router-dom";
 import Buttons from "../common/Buttons";
-import { SearchPopup } from "./SearchPopup";
+import { BLOG_URL } from "../constants";
 
 export const CustomBar = ({ buttons }) => {
   return !!buttons ? (
@@ -56,7 +53,6 @@ export const CustomBar = ({ buttons }) => {
 };
 
 export default function Navbar({
-  isAdmin = false,
   noLogo = false,
   colorModeSwitch = true,
   allButtons = true,
@@ -66,7 +62,6 @@ export default function Navbar({
   const { colorMode, toggleColorMode } = useColorMode();
   const [isMd] = useMediaQuery("(max-width: 768px)");
   const ham = useDisclosure();
-  const {isOpen:isSearchOpen, onToggle: onSearchToggle, onClose:onSearchClose} = useDisclosure();
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -107,7 +102,7 @@ export default function Navbar({
     {
       title: "Blog",
       onClick: () => {
-        navigate("/blog");
+        window.location.assign(BLOG_URL);
         ham.onClose();
       },
       Icon: Book,
@@ -115,39 +110,8 @@ export default function Navbar({
     ...extraButtons
   ];
 
-  const blogControls = [
-    {
-      title: "Back",
-      onClick: () => {
-        navigate(-1);
-        ham.onClose();
-      },
-      Icon: ArrowCircleLeft,
-    },
-    {
-      title: "Search",
-      onClick: () => {
-        onSearchToggle()
-        ham.onClose();
-      },
-      Icon: SearchNormal,
-    },
-    ...(isAdmin
-      ? [
-          {
-            title: "New Blog",
-            onClick: () => {
-              ham.onClose();
-              navigate("/blog/new");
-            },
-            Icon: AddCircle,
-          },
-        ]
-      : []),
-  ];
-
   // Choose which buttons to display based on the current path
-  const buttons = location.pathname.startsWith("/blog") ? blogControls : controls;
+  const buttons = controls;
 
   return !!visible ? (
     <>
@@ -247,10 +211,6 @@ export default function Navbar({
           </AnimatePresence>
         </Show>
       </Flex>
-      <SearchPopup 
-        isOpen={isSearchOpen} 
-        onClose={onSearchClose} 
-      />
     </>
   ) : (
     <></>
