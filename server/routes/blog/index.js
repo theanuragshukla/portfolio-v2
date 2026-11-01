@@ -9,9 +9,10 @@ const {filterBlogs} = require("../../helpers/blog");
 
 router.get("/", async (req, res) => {
   try {
-    let { page = 1 } = req.query;
-    page = Math.max(1, page);
-    const {data, status, hasNext} = await filterBlogs({page});
+    let { page = 1, limit = 20 } = req.query;
+    page = Math.max(1, Number(page) || 1);
+    limit = Math.min(100, Math.max(1, Number(limit) || 20));
+    const { data, status, hasNext } = await filterBlogs({ page, limit });
     return res.json({ status, data, hasNext });
   } catch (e) {
     res.json({ status: false, msg: e.message || "Unexpected server error" });
@@ -19,8 +20,8 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/search", async (req, res) => {
-  const { q:query, page = 1 } = req.query;
-  const { status, data, hasNext } = await filterBlogs({ query, page });
+  const { q: query, page = 1, limit = 20 } = req.query;
+  const { status, data, hasNext } = await filterBlogs({ query, page, limit });
   if (status) {
     res.json({ status: true, data, hasNext });
   } else {
@@ -45,6 +46,8 @@ router.get("/:uid", async (req, res) => {
 });
 
 router.use(resolveToken);
+
+router.get("/admin/check", (req, res) => res.json({ status: true }));
 
 router.put("/:uid", validateBody(blogSchema), async (req, res) => {
   try {
@@ -98,7 +101,7 @@ router.post("/", validateBody(blogSchema), async (req, res) => {
       tags,
     });
     await blog.save();
-    res.json({ status: true, msg: "blog saved" });
+    res.json({ status: true, msg: "blog saved", data: { uid } });
   } catch (e) {
     res.json({ status: false, msg: e.message || "Unexpected server error" });
   }

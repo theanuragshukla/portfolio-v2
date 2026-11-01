@@ -12,7 +12,7 @@ const blogSchema = new mongoose.Schema({
     type: String,
     required: [true, "Title is required"],
     minlength: [1, "Title should be at least 1 character"],
-    maxlength: [50, "Title should be at most 50 characters"],
+    maxlength: [120, "Title should be at most 120 characters"],
   },
   desc: {
     type: String,
@@ -22,14 +22,13 @@ const blogSchema = new mongoose.Schema({
   },
   img: {
     type: String,
-    required: [true, "Image URL is required"],
     validate: {
       validator: function (value) {
-        return /^https?:\/\/\S+$/i.test(value);
+        return !value || /^https?:\/\/\S+$/i.test(value);
       },
       message: "Invalid Image URL",
     },
-    maxlength: [150, "Image URL is too long"],
+    maxlength: [500, "Image URL is too long"],
   },
   body: {
     type: String,

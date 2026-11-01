@@ -1,8 +1,6 @@
 const crypto = require("crypto");
 require("dotenv").config();
-const jwt = require("jsonwebtoken");
-
-const secret = process.env.JWT_SECRET;
+const { sign, verify } = require("./jwt");
 
 const generateUid = (len = 16) => {
   const uid = crypto.randomBytes(len).toString("hex").substring(0, 32);
@@ -10,28 +8,18 @@ const generateUid = (len = 16) => {
 };
 
 const verifyToken = async (authToken) => {
-  try {
-    const payload = jwt.verify(authToken, secret);
-    if (!!payload.status) {
-      return { status: true };
-    } else {
-      return { status: true };
-    }
-  } catch (e) {
-    return { status: false };
-  }
+  return { status: !!verify(authToken, process.env.JWT_SECRET) };
 };
 
 const getToken = (req, res) => {
   try {
     const { password } = req.body;
     if (new String(password).valueOf() === new String(process.env.ADMIN_SECRET).valueOf()) {
-      const token = jwt.sign({ status: true }, secret, {
-        expiresIn: "1d",
-      });
+      const token = sign({ status: true }, process.env.JWT_SECRET, 24 * 60 * 60);
       res.cookie("token", token, {
         maxAge: 1 * 24 * 60 * 60 * 1000,
         httpOnly: true,
+				samesite: "none",
       });
       res.json({ status: true });
     } else {

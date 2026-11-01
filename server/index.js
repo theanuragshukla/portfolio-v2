@@ -21,6 +21,9 @@ const allowedOrigins = [
   client_url,
   "https://theanuragshukla.github.io",
   "https://anurags.tech",
+  "https://anurags.dev",
+  "https://blog.anurags.dev",
+  "http://localhost:4321",
 ];
 
 app.use("/server", (req, res) => res.json({ status: true }));
@@ -46,6 +49,7 @@ function execute(command, callback) {
   });
 }
 
+app.post("/getToken", getToken);
 const repoCount = (lang, cb) => {
   execute(`bash ./repoCount.sh ${lang}`, (e) => {
     const x = e.toString().replaceAll("\n", "");
@@ -55,7 +59,6 @@ const repoCount = (lang, cb) => {
   });
 };
 
-app.post("/getToken", getToken);
 
 app.get("/lang-in-repo/:lang", (req, res) => {
   try {
