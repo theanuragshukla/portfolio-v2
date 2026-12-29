@@ -29,7 +29,7 @@ const socialMediaProfiles = [
   {
     title: "LinkedIn",
     onClick: () =>
-      window.open("https://linkedin.com/in/therealanuragshukla", "_blank"),
+      window.open("www.linkedin.com/in/0xshukla", "_blank"),
     Icon: CiLinkedin,
   },
   {

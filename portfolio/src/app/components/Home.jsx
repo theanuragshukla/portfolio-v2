@@ -59,7 +59,7 @@ export default function Home() {
           <RespHeading>
             I'm{" "}
             <Heading as="span" fontWeight={700}>
-              Anurag Shukla
+              Anurag
             </Heading>
             , a competent Fullstack developer who navigates the intricacies of
             code with confidence, architecting solutions that ensure optimal
